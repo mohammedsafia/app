@@ -1,0 +1,332 @@
+import 'package:app/features/cubit/product_cubit.dart';
+import 'package:app/features/models/product_model.dart';
+
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:app/features/pages/home/item_detailed.dart';
+// import 'package:skeletonizer/skeletonizer.dart';
+class HomePage extends StatelessWidget {
+  static const String routeName = '/home';
+  final List<ProductModel> products = [];
+   HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blueAccent,
+        title: const Text('Discover',style: TextStyle(color: Colors.black,fontSize: 32,fontWeight: FontWeight.bold), ),
+      ),
+      body: 
+        Column(
+          children: [
+            SizedBox(height: 16.h),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: TextField(
+                cursorColor: Colors.black,
+                style: const TextStyle(color: Colors.black),
+                decoration: InputDecoration(
+                  hintText: 'Search for clothes...',
+                  prefixIcon: const Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: Colors.grey),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: Colors.blue),
+                  )
+                
+              )),
+            ),
+            SizedBox(height: 16.h), 
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(onPressed: (){}, child: Text('All',style: TextStyle(color: Colors.black),)),
+                ElevatedButton(onPressed: (){}, child: Text('Tshirts',style: TextStyle(color: Colors.black),)),
+                ElevatedButton(onPressed: (){}, child: Text('Jeans',style: TextStyle(color: Colors.black))),
+                ElevatedButton(onPressed: (){}, child: Text('Shoes',style: TextStyle(color: Colors.black))),
+            ]),
+            Expanded(
+              child: BlocBuilder<ProductCubit, ProductState>(
+              builder: (context, state) {
+                if (state is ProductLoading) {
+                  return Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: GridView.builder( 
+                      itemCount: state.products.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: .7,
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10
+                      ),  
+                                    
+                      itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ItemDetailed(id: state.products[index].id,)));
+                        },
+                        child: Card(
+                        child: Column(
+                        children: [
+                           Image.network(
+                             state.products[index].thumbnail,
+                             fit: BoxFit.cover,
+                             
+                            ),
+                          Text(state.products[index].title.toString()),
+                          Text(state.products[index].price.toString()),
+                        ])
+                        ),
+                      );            
+                      }
+                    ),
+                  );
+                }
+                else if (state is ProductSuccess){
+                  return Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: GridView.builder( 
+                      itemCount: state.products.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: .7,
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10
+                      ),  
+                                    
+                      itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ItemDetailed(id: state.products[index].id,)));
+                        },
+                        child: Card(
+                        child: Column(
+                        children: [
+                           Image.network(
+                             state.products[index].thumbnail,
+                             fit: BoxFit.cover,
+                             
+                            ),
+                          Text(state.products[index].title.toString()),
+                          Text(state.products[index].price.toString()),
+                        ])
+                        ),
+                      );            
+                      }
+                    ),
+                  );
+
+                }
+                else if (state is ProductFailure) {
+                  return Center(child: Text(state.errorMessage));
+                }
+                else {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                
+              } 
+              
+            ),
+          )
+          ]),
+    );
+  }
+ }
+
+
+
+
+
+
+
+
+/* builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                else {
+                  return Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: GridView.builder( 
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: .5,
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10
+                      ),  
+                                    
+                      itemBuilder: (context, index) {
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => ItemDetailed(id: snapshot.data![index].id,)));
+                        },
+                        child: Card(
+                        child: Column(
+                        children: [
+                           Image.network(
+                             snapshot.data![index].thumbnail,
+                             fit: BoxFit.cover,
+                            ),
+                          Text(snapshot.data![index].title.toString()),
+                          Text(snapshot.data![index].price.toString()),
+                          Text(snapshot.data![index].description.toString()),
+                        ])
+                        ),
+                      );            
+                      }
+                    ),
+                  );
+                }
+              }, */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* class HomePage extends StatefulWidget {
+  HomePage({super.key});
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final List <ProductModel> products = [];
+
+  @override
+  void initState() {
+      super.initState();
+      getAllProducts();
+    }
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListView.builder(itemBuilder: (context, index)
+      
+       {
+        return ListTile(
+          title: Text(products[index].title.toString()),
+          subtitle: Text(products[index].price.toString()),
+          
+          
+        );
+      }),
+      )
+      
+    );
+ 
+
+  }
+
+  getAllProducts() async{
+   Response response = await Dio().get('https://fakestoreapi.com/products');
+  for (var i = 0; i < response.data["products"].length; i++) {
+
+  ProductModel product = ProductModel.fromJson(response.data["products"][i]);
+  products.add(product);
+  setState(() {});
+    
+  } 
+ /* Response response = await Dio().get('https://fakestoreapi.com/products');
+ List <ProductModel> productlist = response.data.map((product) => products.add(ProductModel.fromJson( product))).toList();
+ setState(() {});
+ log(productlist.toString()); */
+ 
+ /* response.data["products"].forEach((element) {
+   products.add(ProductModel.fromJson(element));
+ }); */
+ }
+}
+ */
+
+
+
+
+
+
+
+
+
+
+/* return Padding(
+      padding: const EdgeInsets.only(left: 24),
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Discover',style: TextStyle(color: Colors.black,fontSize: 32,fontWeight: FontWeight.bold), ),
+        ),
+        body: 
+        Column(
+          children: [
+            SizedBox(height: 16.h),
+            TextField(
+              cursorColor: Colors.black,
+              style: const TextStyle(color: Colors.black),
+              decoration: InputDecoration(
+                hintText: 'Search for clothes...',
+                prefixIcon: const Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: Colors.grey),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: const BorderSide(color: Colors.blue),
+                )
+              
+            )),
+            SizedBox(height: 16.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(onPressed: (){}, child: Text('All',style: TextStyle(color: Colors.black),)),
+                ElevatedButton(onPressed: (){}, child: Text('Tshirts',style: TextStyle(color: Colors.black),)),
+                ElevatedButton(onPressed: (){}, child: Text('Jeans',style: TextStyle(color: Colors.black))),
+                ElevatedButton(onPressed: (){}, child: Text('Shoes',style: TextStyle(color: Colors.black))),
+            ]),
+            Expanded(
+              child: FutureBuilder(
+                future: getAllProducts(),
+                builder: (context, snapshot) {
+                  return GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                    ),
+                    itemCount: products.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          color: Colors.blue,
+                          child: Text(products[index].title.toString()),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    ); */
