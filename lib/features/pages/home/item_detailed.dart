@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:app/features/models/product_model.dart';
+import 'package:app/features/pages/home/models/product_model.dart';
 import 'package:dio/dio.dart';
 
 class ItemDetailed extends StatelessWidget {

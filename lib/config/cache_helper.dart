@@ -5,6 +5,7 @@ class CacheHelper {
   static late SharedPreferences _prefs;
   static const _storage = FlutterSecureStorage();
 
+
   static init() async {
     _prefs = await SharedPreferences.getInstance();
   }

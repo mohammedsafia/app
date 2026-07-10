@@ -5,8 +5,7 @@ sealed class ProductState {}
 
 final class ProductInitial extends ProductState {}
 final class ProductLoading extends ProductState {
-    final List<ProductModel> products = [];
-
+  final List<ProductModel> products =[];
 }
 final class ProductSuccess extends ProductState {
   final List<ProductModel> products;

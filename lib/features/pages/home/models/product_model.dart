@@ -22,7 +22,7 @@ class ProductModel {
     return ProductModel(
       id: json['id'],
       title: json['title'],
-      price: json['price'],
+      price: (json['price'] as num).toDouble(),
       description: json['description'],
       category: json['category'],
       thumbnail: json['thumbnail'],//لازم الاسم ده يكون نفس الاسم اللى فى ملف json عندى حتى لو مسميه غلط فوق 

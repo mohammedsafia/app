@@ -1,5 +1,5 @@
 import 'package:app/features/auth/auth_web_service.dart';
-import 'package:app/features/models/response_model.dart';
+import 'package:app/features/pages/home/models/response_model.dart';
 import 'package:dio/dio.dart';
 
 class AuthRepo {

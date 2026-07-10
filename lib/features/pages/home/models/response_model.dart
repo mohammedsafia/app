@@ -18,11 +18,11 @@ class ResponseModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['message'] = this.message;
-    data['token'] = this.token;
-    data['name'] = this.name;
-    data['statusCode'] = this.statusCode;
-    data['status'] = this.status;
+    data['message'] = message;
+    data['token'] = token;
+    data['name'] = name;
+    data['statusCode'] = statusCode;
+    data['status'] = status;
     return data;
   }
 }
