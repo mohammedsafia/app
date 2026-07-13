@@ -1,16 +1,77 @@
-# app
+# E_commerce
 
-A new Flutter project.
+An E-Commerce mobile application built with Flutter using Bloc (Cubit) for state management.  
+The app allows users to browse products, search, manage favourites, and add items to the shopping cart.
 
-## Getting Started
+## Features
+- Search products
+- Add/Remove products from Favourites
+- Shopping Cart
+- Increase & decrease product quantity
+- Product Details Screen
+- State Management using Bloc/Cubit
+- REST API integration using Dio
+- Responsive UI using Flutter ScreenUtil
+- Error handling
 
-This project is a starting point for a Flutter application.
+## Screens
+- Login
+- HomeScreen
+- Product Details
+- Favorites
+- Cart 
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
+- Flutter
+- Dart
+- Bloc (Cubit)
+- Dio
+- flutter_screenutil
+- REST API
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Project Structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib
+├── config
+│
+├── core
+│
+├── error
+│
+├── features
+│   ├── auth
+│   │   ├── cubit
+│   │   ├── data
+│   │   │   ├── auth_repo.dart
+│   │   │   └── auth_web_service.dart
+│   │   └── login_page.dart
+│   │
+│   ├── home
+│   │   ├── cubit
+│   │   ├── models
+│   │   ├── home.dart
+│   │   └── item_detailed.dart
+│   │
+│   ├── cart
+│   │   ├── cubit
+│   │   ├── models
+│   │   ├── services
+│   │   ├── screens
+│   │   └── cart.dart
+│   │
+│   └── favourites
+│       ├── cubit
+│       ├── models
+│       ├── screens
+│       └── favourite. dart
+│
+├── app.dart
+└── main.dart
+```
+
+
+
+
+
+
